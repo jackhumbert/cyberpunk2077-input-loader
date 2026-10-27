@@ -32,10 +32,10 @@ Until 2026-09-13 `CMakeLists.txt` hardcoded `project(input_loader VERSION 0.1.1)
 
 ## Updating for a game patch
 
-1. No address hashes to check (`python tools/check_hashes.py` confirms zero).
+1. No address hashes to check (`check_hashes.py` from the shared game tools, see `CLAUDE.local.md`, confirms zero).
 2. Add the new `r6/config/inputContexts.xml` / `inputUserMappings.xml` size and SHA-256 (`Get-FileHash` on a verified install) to the vanilla table in `src/Main.cpp`; otherwise every user gets the "not a known vanilla file" warning. Copy the same two files into `fallback/`.
 3. Bump `deps/red4ext.sdk` and `deps/cyberpunk_cmake` to the commits that know the patch (do the SDK work in `flight_control` first).
-4. Build, install, launch, check `red4ext/logs/input_loader.log`.
+4. Build, then install and launch through the shared `game.py` lock (`CLAUDE.local.md`; other sessions may be testing in the same game install), check `red4ext/logs/input_loader.log`.
 5. Tag.
 
 State on 2026-09-13: v0.2.3 (built for 2.30) works on game 2.31; pins bumped to the 2.31 SDK.
