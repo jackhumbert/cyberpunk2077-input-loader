@@ -35,7 +35,15 @@ Until 2026-09-13 `CMakeLists.txt` hardcoded `project(input_loader VERSION 0.1.1)
 1. No address hashes to check (`check_hashes.py` from the shared game tools, see `CLAUDE.local.md`, confirms zero).
 2. Add the new `r6/config/inputContexts.xml` / `inputUserMappings.xml` size and SHA-256 (`Get-FileHash` on a verified install) to the vanilla table in `src/Main.cpp`; otherwise every user gets the "not a known vanilla file" warning. Copy the same two files into `fallback/`.
 3. Bump `deps/red4ext.sdk` and `deps/cyberpunk_cmake` to the commits that know the patch (do the SDK work in `flight_control` first).
-4. Build, then install, launch and test only through `../cp2077_tools` (`game.py run ... --install --launch -- <test>`; the one way to test, see `E:\src\CLAUDE.md`), check `red4ext/logs/input_loader.log`.
+4. Build, install, launch and run the smoke test, only through `../cp2077_tools` (the one way to test, see `E:\src\CLAUDE.md`):
+
+   ```
+   python ../cp2077_tools/game.py run "<title>" --purpose "input_loader smoke" --install --launch --scripts ../cp2077_tools/mods/input_loader --files r6/input/claude_input_loader_test.xml=../cp2077_tools/mods/input_loader/claude_input_loader_test.xml -- python ../cp2077_tools/mods/input_loader/smoke.py --out <dir>
+   ```
+
+   It checks that the log recognises the vanilla base files, that a test `r6/input` file is merged into
+   `r6/cache`, and that its action fires on F13 in game (a tap and a hold). It prints pass or fail per
+   step, and the test files come out after the run. Leave out `--install` to test what is installed.
 5. Tag.
 
 State on 2026-09-13: v0.2.3 (built for 2.30) works on game 2.31; pins bumped to the 2.31 SDK.
