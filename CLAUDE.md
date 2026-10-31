@@ -2,7 +2,7 @@
 
 Cyberpunk 2077 RED4ext plugin: merges every `r6/input/*.xml` (and plugin-registered xml files) into the game's input config and writes the result to `r6/cache/`, plus `engine/config/platform/pc/input_loader.ini` so the game loads it. C++ only, no redscript, no hooks. Shipped under `red4ext/plugins/input_loader/`.
 
-Sibling repos with the same build/release shape: `../flight_control` (Let There Be Flight; its CLAUDE.md has the full detail), `../mod_settings`, `../in_world_navigation`. LTBF and Mod Settings depend on this plugin's `InputLoader.hpp` API (`include/`).
+The rules for every mod (languages, native design, layout, build, release, comments, docs, tests) are in `../cp2077_tools/docs/mod_standard.md`; this file has only what is particular to Input Loader. Sibling repos: `../let_there_be_flight`, `../mod_settings`, `../in_world_navigation`. LTBF and Mod Settings depend on this plugin's `InputLoader.hpp` API (`include/`).
 
 ## Layout
 
@@ -14,13 +14,7 @@ Sibling repos with the same build/release shape: `../flight_control` (Let There 
 
 ## Build
 
-MSVC 2022 + Ninja + CMake 3.24+ (VS dev shell):
-
-```
-cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -G Ninja
-cmake --build build
-cmake --install build
-```
+Standard (section 6): `cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -G Ninja`, then `python ../cp2077_tools/game.py build "<title>"`; install only through `game.py run --install`.
 
 ## Startup order
 
@@ -34,7 +28,7 @@ Until 2026-09-13 `CMakeLists.txt` hardcoded `project(input_loader VERSION 0.1.1)
 
 1. No address hashes to check (`check_hashes.py` from the shared game tools, see `CLAUDE.local.md`, confirms zero).
 2. Add the new `r6/config/inputContexts.xml` / `inputUserMappings.xml` size and SHA-256 (`Get-FileHash` on a verified install) to the vanilla table in `src/Main.cpp`; otherwise every user gets the "not a known vanilla file" warning. Copy the same two files into `fallback/`.
-3. Bump `deps/red4ext.sdk` and `deps/cyberpunk_cmake` to the commits that know the patch (do the SDK work in `flight_control` first).
+3. Bump `deps/red4ext.sdk` and `deps/cyberpunk_cmake` to the commits that know the patch (standard, patch-day steps).
 4. Build, install, launch and run the smoke test, only through `../cp2077_tools` (the one way to test, see `E:\src\CLAUDE.md`):
 
    ```
@@ -52,9 +46,4 @@ State on 2026-10-25: game 2.5 vanilla xml hashes added. 2.5 adds entries (mod br
 
 ## Releases
 
-Push a `vX.Y.Z` tag. `.github/workflows/release.yaml` builds, generates the changelog with git-cliff (`cliff.toml`, conventional commits), publishes the GitHub release, then uploads to Nexus mod 4575 (file id 2601067) via `Nexus-Mods/upload-action`. Needs the repo secret `NEXUSMODS_API_KEY`; the v3 mod id is resolved from the site id first. Full-depth checkout is required for the changelog.
-
-## Conventions
-
-- No em-dashes anywhere.
-- Don't commit `build/`, `game_dir*/`, or `compile_commands.json`.
+The standard release flow (section 5). Nexus mod 4575, file id 2601067.
