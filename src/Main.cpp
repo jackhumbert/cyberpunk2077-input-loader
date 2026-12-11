@@ -110,12 +110,16 @@ static const VanillaFile vanillaContexts[] = {
      "ce780595b77a060119a063434eb4b7dab2312e55252c772ef7ff17428bb90d70"},
     {"2.5", 122987,
      "ec2186f01bc6637d613bffb66e0258482b51d39e42090cb603d3716990923fcf"},
+    {"2.51", 122983,
+     "f2da0221150f3aeba55b29d9d097613f05dbf3f8c92461f83c0fdf98ecb0a085"},
 };
 static const VanillaFile vanillaMappings[] = {
     {"2.30/2.31", 74062,
      "a57bd58879f3846f300ec9c30fc8111890b9d3aeb6b82842dc4070930e0ff48e"},
     {"2.5", 102074,
      "6bd75c50e34484c1022d879ec3eea90eb9655459fd14256a98ffbbaebb5f4782"},
+    {"2.51", 102828,
+     "e5fdf9f77b7b33e4a0bd16fc610467e1d4e9c46d6ef48c107566b6be6a11cc47"},
 };
 
 std::string Sha256Hex(const std::filesystem::path &path) {
