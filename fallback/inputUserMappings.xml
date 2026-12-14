@@ -1396,6 +1396,13 @@
 		<button id="IK_Touch_FakePrimaryInteract_Button" />
 	</mapping>
 	
+	<mapping name="UIConfirm" type="Button" >
+		<button id="IK_F" overridableUI="selectChoiceUI"/>
+		<button id="IK_Enter" />
+		<button id="IK_Pad_X_SQUARE" />
+		<button id="IK_Touch_FakePrimaryInteract_Button" />
+	</mapping>
+	
 	<mapping name="Dialog_Choice_Up" type="Button" >
 		<button id="IK_Up" />
 		<button id="IK_Touch_Swipe_Up" />
@@ -2376,7 +2383,7 @@
 	</mapping>
 
 	<mapping name="glam_apply_and_close" type="Button" >
-		<button id="IK_F" overridableUI="selectChoice"/>
+		<button id="IK_F" overridableUI="selectChoiceUI"/>
 		<button id="IK_Pad_X_SQUARE" />
 		<button id="IK_Touch_FakePrimaryInteract_Button" />
 	</mapping>
@@ -3006,6 +3013,20 @@
 		<button id="IK_Pad_B_CIRCLE" />
 		<button id="IK_Touch_Tap"/>
 		<button id="IK_Touch_LongPress"/>
+	</mapping>
+
+	<mapping name="roach_race_jump_Switch_Legacy" type="Button" SIEJADependent="true" >
+		<button id="IK_Up" overridableUI="selectUpSecondary" />
+		<button id="IK_W"  />
+		<button id="IK_Space" />
+		<button id="IK_Pad_B_CIRCLE"/>
+		<button id="IK_Pad_DigitUp"/>
+		<button id="IK_Touch_Quick_Tap"/>
+	</mapping>
+
+	<mapping name="shooter_minigame_jump_Switch_Legacy" type="Button" SIEJADependent="true" >
+		<button id="IK_Space" overridableUI="selectUpSecondary" />
+		<button id="IK_Pad_B_CIRCLE"/>
 	</mapping>
 
 	<!-- AXIS PAIRS -->	

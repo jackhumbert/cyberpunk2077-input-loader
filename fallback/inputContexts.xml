@@ -1450,7 +1450,7 @@
 		<action name="touch_popup" 									map="touch_popup" 								priority="-1" />
 		<action name="showAll"										map="show_all_popup"							priority="-1" />
 		<action name="call"											map="call_popup"								priority="-1" />
-		<action name="one_click_confirm"		 					map="DialogConfirm"								priority="-1" />
+		<action name="one_click_confirm"		 					map="UIConfirm"								priority="-1" />
 		<action name="mod_notification_confirm"						map="enable_or_disable_mod"						priority="-1" />
 		<action name="cancel"										map="cancel_popup"								priority="-1" />
 		<action name="close_popup"									map="close_popup"								priority="-1" />
